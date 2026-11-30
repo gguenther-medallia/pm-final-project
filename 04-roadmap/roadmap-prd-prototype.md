@@ -101,12 +101,98 @@ _Whole backlog by item count (B1–B10, counting B1 once, excluding the added B1
 
 ## PRD snippets
 
-_The key elements of your simplified PRD._
+**B1a · One-Click Compliance Checklist (v1)** · Author: Me · Status: Draft · Target: High-Fidelity Prototype
 
-_____
+### 1. The Big Picture
+
+**Vision:** A fleet coordinator finishes a vehicle's compliance check in about a minute by confirming what RouteLogic already knows and flagging only what failed.
+
+**Press release:**
+
+> RouteLogic Velocity introduces the One-Click Compliance Checklist. Today, coordinators at mid-size 3PLs spend 14.6 minutes on every compliance check, almost 5× the 3-minute benchmark, re-keying vehicle, driver and route details the platform already holds. Only 48% of coordinators finish the step and just 31% make it to shift handoff; the rest abandon the workflow and patch it together in WhatsApp, texts and paper.
+>
+> With the One-Click Compliance Checklist, every check for a vehicle sits on one screen, pre-filled and marked "pass" by default. The coordinator taps only the checks that failed, then confirms and submits in one tap, and the record lands in the same format managers already report on. The target: compliance time from 14.6 minutes to 6 or less, and completion from 48% to 65%.
+
+**Success metrics:**
+- **Primary:** coordinator compliance-step completion from 48% to 65%, with average compliance time from 14.6 to ≤6 min (M3).
+- **Guardrail:** Manager Compliance CSAT stays ≥3.9. Records must keep every field managers rely on.
+
+### 2. The Details
+
+**User stories**
+
+1. **As a** fleet coordinator closing out route assignment, **I want** each vehicle's compliance checklist already filled in with vehicle, driver, route, date and shift, **so that** I stop re-keying data RouteLogic already holds.
+   - *Acceptance:* on opening a checklist, all five fields are populated wherever source data exists; no field is ever guessed; a field with no source data shows "Needs input."
+2. **As a** fleet coordinator, **I want** every check to default to "pass" so I only tap the ones that failed, **so that** I finish in minutes instead of 14.6.
+   - *Acceptance:* all checks for one vehicle fit on one screen; marking a failure or undoing it takes one tap; the submit button shows the live pass/fail count.
+3. **As an** operations manager, **I want** submitted checklists saved in the same record format as today, **so that** my compliance reporting keeps working.
+   - *Acceptance:* the saved record contains every field of the current compliance record with the same names; failed checks are stored as failed.
+
+**Screens to build (3)**
+
+| Screen | Purpose | UI elements |
+|---|---|---|
+| 1. Compliance due (entry point) | Shows which vehicles still need a check this shift | Shift header; "X of Y complete" counter; one row per vehicle (vehicle ID, driver, route, status chip Due / Done); "Start check" button per due vehicle; all-done banner |
+| 2. One-screen checklist (feature core) | Confirm by exception | Pre-filled header (vehicle, driver, route, date, shift, each marked as pre-filled); list of checks, each with a Pass/Fail toggle defaulting to Pass; live counter ("7 pass · 1 fail"); primary button "Confirm 8 checks & submit"; Back link |
+| 3. Saved (success / confirmation) | Proves the record is saved | Success heading; record ID and timestamp; pass/fail counts; time on step vs. the ≤6-min target; record preview in the standard format; "Back to compliance due" button |
+
+**Functional requirements (from Must Have)**
+
+1. **Pre-fill:** vehicle, driver, route, date and shift are filled on load for 100% of vehicles where source data exists; 0 values are inferred or guessed.
+2. **One screen:** all checks for a vehicle are visible and completable on a single screen with 0 navigation steps.
+3. **Confirm by exception:** every check defaults to Pass; marking Fail takes 1 tap; undoing takes 1 tap.
+4. **One-tap submit with confirmation:** submit is 1 tap; the confirmation screen appears within 2 s and shows record ID, timestamp, and pass/fail counts.
+5. **Same record format:** the saved record uses the existing compliance record schema, with the same field names and no fields dropped.
+6. **Speed target:** median time from opening a checklist to confirmation is ≤6 min (target from M3; the design aims for about 1 min).
+7. **Completion visibility:** the entry screen shows how many vehicles are complete and marks each submitted vehicle Done immediately.
+
+**Smart behaviors**
+
+| Situation (If…) | Outcome (Then…) |
+|---|---|
+| Source data exists for a header field | Field is pre-filled, read-only, labelled "pre-filled" |
+| Source data is missing for a header field | Field stays blank and shows "Needs input"; nothing is guessed |
+| Coordinator taps Fail on a check | Check turns to Fail; counter and submit label update (e.g., "Submit: 7 pass · 1 fail") |
+| Coordinator leaves every check as Pass | Button reads "Confirm 8 checks & submit," making the attestation explicit |
+| Submit succeeds | Confirmation screen; vehicle shows Done on the entry screen; counter increases |
+| Submit is rejected (missing field or no connection) | Coordinator stays on the checklist with every toggle kept; the error names the field or the problem |
+| Submission completed in under 30 s | Record is flagged for a manager spot-check (rubber-stamp guard) |
+| Every vehicle is Done | Entry screen shows "All compliance checks complete for this shift" |
+
+**Technical constraints (what not to build)**
+- No external APIs or live integrations; vehicle, driver and route data is hard-coded sample data.
+- No login or user accounts.
+- In-memory component state only (React `useState` or plain JS equivalent); no database, local storage or back end.
+- No new compliance schema; the record preview mirrors today's fields.
+
+### 3. The Logistics
+
+**Features out (Won't Have now)**
+- Auto-fill from telematics or AI inference (waits for the B1x spike's findings).
+- Every check type and edge-case template (B1 full rollout, Next).
+- Mobile-native redesign (B4, Later).
+- Audit trail PDF export (B9, Later).
+- Pushing failed checks to drivers (B6, a separate Now item).
+- Admin editing of compliance templates or required fields.
+
+**Edge cases**
+- **Missing source data (safety / hallucination guard):** if a driver isn't assigned to a vehicle, the driver field stays blank with "Needs input". The system never fills it with a likely guess, and the existing back-end validation rejects the submit with the field named.
+- **Rubber-stamping:** pass-by-default makes it easy to submit without looking. Submissions under 30 s are flagged for manager spot-check, and the submit button always states how many checks are being confirmed.
+- **Connection lost on submit:** nothing is cleared; the coordinator retries from the same screen.
+- **Double tap on submit:** only one record is created.
+- **Driver reassigned after the checklist opened:** header data is re-read on submit; if it changed, the coordinator sees the new value before the record saves.
+
+**Decision log**
+1. **Confirm by exception over line-by-line review.** Only this gets 14.6 min down to ≤6. We accept the rubber-stamp risk and contain it with the 30-second spot-check flag rather than adding confirmation steps.
+2. **Pre-fill only five fields RouteLogic already holds, in the existing record format.** Anything smarter waits for the B1x spike, and keeping the schema unchanged protects the Manager Compliance CSAT ≥3.9 guardrail.
+
+**Evals**
+1. **Pre-fill accuracy:** ≥99% of pre-filled values match the source record in a 200-record audit sample, and 0 fields are filled without source data.
+2. **Time-on-task:** median ≤6 min from opening a checklist to confirmation in the pilot (from 14.6), with a usability-test target of ≤2 min across 5 coordinators.
+3. **Safety trigger:** fewer than 10% of submissions flagged by the 30-second rubber-stamp guard, and 100% of checks marked Fail stored as Fail in the saved record.
 
 ## Wireframes / prototype
 
-_A visual or interactive model of your proposed solution._
+**Prototype:** [`04-roadmap/prototype.html`](prototype.html), a self-contained clickable prototype with a light/dark toggle.
 
-_[screenshot or link to your prototype]_
+It demonstrates the confirm-by-exception flow: pick a due vehicle, review pre-filled checks on one screen, tap only failures, submit in one tap and see the saved record in the standard format, including the "Needs input" guard for missing driver data.
