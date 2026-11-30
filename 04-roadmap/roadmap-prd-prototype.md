@@ -17,7 +17,8 @@ _Quadrant rule: Value 4–5 = high value; Effort 1–2 = low effort. Interactive
 | ID | Feature | Value (1–5) | Effort (1–5) | Quadrant | Bucket | Lane | Rationale |
 |---|---|---|---|---|---|---|---|
 | B1a | One-Click Compliance Checklist (v1) | 5 | 3 | Major Project | 70 Core | Now | Directly attacks the 14.6-min compliance step (5× benchmark) that drives the 48% completion rate. |
-| B6 | Driver Alert Notifications | 4 | 2 | Quick Win | 70 Core | Now | Protects the Core Dispatch guardrail and fixes the M2 moment of misery (no push on reassignment, BUG-2044); its link to compliance completion is indirect, via pushing open compliance flags. |
+| B6 | Driver Alert Notifications | 4 | 2 | Quick Win | 20 Adjacent | Now | Extends RouteLogic to a new channel (driver push). Protects the Core Dispatch guardrail and fixes the M2 moment of misery (no push on reassignment, BUG-2044); its link to compliance completion is indirect, via pushing open compliance flags. |
+| B1x | Compliance Auto-Fill Spike (added; not in lab backlog) | 4 | 1 | Quick Win | 10 Explore | Now | Unproven bet tied directly to the primary metric: every field filled automatically removes time from the 14.6-min compliance step. |
 | B1 | One-Click Compliance Checklist (full rollout) | 5 | 4 | Major Project | 70 Core | Next | Extends B1a to every check type and every account once the pilot proves the metric moves. |
 | B2 | Smart Daily Report Auto-Fill | 5 | 4 | Major Project | 70 Core | Next | Strongest M3 signal after compliance: Coordinator Reporting CSAT is 1.3 (the only Critical coordinator cell), only 18% file the report, 9.7 min vs. 3.0 benchmark. |
 | B3 | Shift Handoff Wizard | 4 | 3 | Major Project | 70 Core | Next | Next drop-off after compliance: only 31% reach handoff, 11.3 min vs. 4.5 benchmark. |
@@ -30,14 +31,17 @@ _Quadrant rule: Value 4–5 = high value; Effort 1–2 = low effort. Interactive
 
 ### Now
 
-_This cycle (8-week pilot): one major project's first shippable version plus one quick win that moves the primary metric._
+_This cycle (8-week pilot): one major project's first shippable version, one quick win, and a timeboxed Explore spike tied to the primary metric. Capacity share shown per item._
 
-- **B1a · One-Click Compliance Checklist (v1)** (Major Project, 70 Core)
+- **B1a · One-Click Compliance Checklist (v1)** (Major Project, 70 Core, ~70% of capacity)
   - **Ships:** Pre-filled compliance form for the top recurring checks, auto-populated from route and vehicle data already in RouteLogic; one-screen submit.
   - **Done when:** Live for pilot accounts by week 4; done when pilot median compliance time is ≤6 min and completion is trending toward 65%.
-- **B6 · Driver Alert Notifications** (Quick Win, 70 Core)
+- **B6 · Driver Alert Notifications** (Quick Win, 20 Adjacent, ~20% of capacity)
   - **Ships:** Push notification to the driver on every route reassignment and every open compliance flag.
   - **Done when:** Shipped by week 2; done when drivers receive the alert within 1 min of a reassignment or flag in the pilot.
+- **B1x · Compliance Auto-Fill Spike (added; not in lab backlog)** (Quick Win, 10 Explore, ~10% of capacity)
+  - **Ships:** A one-page findings memo listing which compliance fields can be auto-filled, with data source and accuracy for each, feeding B1a and the B1 full rollout.
+  - **Done when:** Timeboxed to 10% of squad capacity; done by week 3, when every compliance field is classified auto-fill / pre-fill / manual.
 
 ### Next
 
@@ -65,9 +69,13 @@ _Explore bets and the rest of the backlog, including Fill-Ins (distractions this
 
 ### Now lane mix (70 / 20 / 10)
 
-**Now: 100% / 0% / 0%** (2 Core, 0 Adjacent, 0 Explore). Both Now items improve the existing core workflow, which is deliberate: the crisis is coordinators abandoning the core product, so this cycle spends everything on it. No Explore item scored Value 4–5, so none qualifies for the second Now slot. B6 is the quick win; its effect on compliance completion is indirect and will be checked in the pilot.
+**Now (by share of team capacity): 70% / 20% / 10%** — B1a Core ~70%, B6 Adjacent ~20%, B1x Explore ~10%.
 
-_Whole backlog (B1–B10, counting B1 once): 70% / 20% / 10% (7 Core, 2 Adjacent, 1 Explore)._
+The mix is measured by capacity, not item count: with three items, an item count can't express 70 / 20 / 10. B6 is bucketed Adjacent because driver push notifications extend RouteLogic to a channel it doesn't use today. B1x is an Explore spike I added (it is not in the lab's B1–B10 backlog); it qualifies for Now because it is high impact (Value 4) and tied directly to the primary metric.
+
+_Note: Now (3 items) is the same size as Next (3 items), so the lab rule that Now is the smallest lane holds by capacity (one 8-week cycle vs. one to two cycles) but not by item count._
+
+_Whole backlog by item count (B1–B10, counting B1 once, excluding the added B1x spike): 60% / 30% / 10% (6 Core, 3 Adjacent, 1 Explore)._
 
 ## PRD snippets
 
