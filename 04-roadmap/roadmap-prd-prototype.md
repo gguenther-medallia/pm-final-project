@@ -1,8 +1,30 @@
-# Roadmap, PRD & Prototype
+# Roadmap, PRD & Prototype (Module 4)
 
-> **Module 4 · ★ Deliverable 4.** Repo file `04-roadmap/roadmap-prd-prototype.md` — part of your submission.
-> Do the lab in the **Module 4 · Exercise 1 Guide** (linked from the Module 4 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Exercise 2 PRD sprint lands in `prd-and-prototype.md`.)
+## Your strategic anchors
+- **Persona (M2), who are you solving for?:** A fleet dispatcher at a mid-size third-party logistics provider (3PL) who assigns and reassigns routes and monitors delivery status across a team of drivers. Sources: UXR-02 and UXR-09.
+- **Primary success metric (M3), your leading indicator:** Compliance-step completion rate among coordinators, from 48% to 65%, with average compliance time from 14.6 to ≤6 min.
+- **Moment of misery (M2), the specific friction blocking the goal:** Reassignments take 8–15 minutes to reach drivers, with no push notification (BUG-2044). Delivered stops show “in progress” for 20–60 minutes (BUG-2072). The dispatcher “can’t trust the board,” so they run operations by hand through a WhatsApp group kept “as the real system.” Customers pay for a platform and then rebuild it in a chat app.
+- **Guardrail metric (M3), what must not drop or break:** Coordinator and Driver Core Dispatch CSAT stays ≥4.0, and Manager Compliance CSAT stays ≥3.9. Simplifying compliance must not break what works or reduce the data managers rely on.
+
+## Scan the backlog & set a human baseline
+- **My instinctive highest-impact picks before Claude (2 to 3 feature IDs + why they move my M3 metric):** One-Click Compliance Checklist, Step Progress Indicator, Compliance Audit Trail Export - these all focus on the improvement of the compliance step completion rate, streamlines the process and makes the work straightforward.
+
+## Override with your evidence
+- **Where did you override Claude? (feature + old vs. new score or lane + why):** B4 Mobile-First Dashboard: Cut → Later. My M2 journey map's first stage was a lean home screen for core actions (BUG-2079), so cutting it contradicted my own research. I kept it out of Now because a full mobile rebuild risks the Core Dispatch CSAT guardrail (4.1), but scoped it as a later "lean home screen" outcome. (Adjust this to whatever you actually override.)
+- **Did Claude over-value a Sales/Eng request your M2 interviews don’t support?:** No. It cut the Sales request (B8 Fleet Analytics Manager View) because managers already rate Reporting 4.5, and it scored the engineering headline feature (B7 AI ETAs, 11% adoption) at Value 2 as an Explore bet. The closest to over-valuing was B6 Driver Alerts at Value 5: it's well supported by M2 interviews, but its link to my compliance metric is assumed, not proven.
+- **Did it underweight something your M3 cohort/funnel data strongly supports?:** Yes, B2 Smart Daily Report Auto-Fill. Coordinator Reporting CSAT is 1.3, the only Critical coordinator cell, and only 18% file the report (9.7 min vs. a 3-min benchmark). Claude placed it last in Next, behind Shift Handoff, despite stronger quantitative evidence.
+
+## Check the roadmap before you ship
+- **My Now lane: one major project + one quick win, and what each ships:** Major project, B1a One-Click Compliance Checklist v1 (~70% of capacity): ships a pre-filled compliance form for the top recurring checks, auto-populated from route and vehicle data, with one-screen submit. It's live for pilot accounts by week 4, and done when median compliance time is ≤6 min and completion is trending from 48% toward 65%.
+Quick win, B6 Driver Alert Notifications (~20%): ships push alerts to drivers on every route reassignment and open compliance flag by week 2, fixing the missing push from BUG-2044.
+High-impact Explore bet, B1x Compliance Auto-Fill Spike (~10%, my own addition): ships a findings memo by week 3 classifying every compliance field as auto-fill, pre-fill or manual, which sets how far B1a can cut compliance time.
+- **My 70 / 20 / 10 check: mix reported in the file matches what I intend to ship:** Now is 70% Core / 20% Adjacent / 10% Explore, measured by share of team capacity: B1a Core ~70%, B6 Adjacent ~20% (driver push is a new channel), B1x Explore ~10%. It matches my intent: nearly all effort goes into the core compliance fix, plus one quick win and one Explore spike, both tied to the primary metric. By item count the whole backlog is 60 / 30 / 10.
+- **What I cut, and the “no” I’m protecting the scope from:** I cut B8 Fleet Analytics Manager View, a Sales request. Managers already rate Reporting 4.5/5 with 86% adoption, and it does nothing for coordinator compliance completion. The "no" protects the pilot from building a dashboard for the buyer while the frontline user, the one churning, waits.
+- **My Later backlog: explore bets and requests I’m parking, and where each came from:** B7 AI ETA Display (Explore, from M3 Adoption): learn whether inline placement lifts adoption beyond 11%.
+B4 Lean home screen (from M2 Journey): two-tap access to core actions without a dispatch redesign.
+B5 Step Progress Indicator (from M3 Funnel): coordinators see their place in the workflow.
+B10 Coordinator Training (from CS): new coordinators proficient in week one.
+B9 Audit Trail Export (from Legal/CS): regulator-ready audit record in one click.
 
 ## Roadmap
 
