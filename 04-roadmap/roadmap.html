@@ -44,7 +44,7 @@ details[open] summary::after{content:"▾ hide"}
 </div>
 <button id="theme" type="button" aria-pressed="false">Switch to dark theme</button>
 </header>
-<p class="mix"><strong>Now lane mix (70 / 20 / 10):</strong> 100% / 0% / 0% — 2 Core, 0 Adjacent, 0 Explore. Whole backlog: 60% / 30% / 10%.</p>
+<p class="mix"><strong>Now lane mix (70 / 20 / 10):</strong> 100% / 0% / 0% — 2 Core, 0 Adjacent, 0 Explore. Whole backlog: 70% / 20% / 10%.</p>
 <main>
 <div class="lanes">
 <section class="lane" aria-labelledby="h-Now"><h2 id="h-Now">Now <span class="count">(2)</span></h2><p class="sub">This cycle: what ships and when it is done.</p><details class="card">
@@ -54,25 +54,25 @@ details[open] summary::after{content:"▾ hide"}
 <div class="body"><p><strong>Rationale:</strong> Directly attacks the 14.6-min compliance step (5× benchmark) that drives the 48% completion rate.</p><p><strong>Metric link:</strong> Primary: compliance completion 48% → 65%, time 14.6 → ≤6 min. Guardrail: Manager Compliance CSAT ≥3.9 (no data fields lost).</p><p><strong>What ships:</strong> Pre-filled compliance form for the top recurring checks, auto-populated from route and vehicle data already in RouteLogic; one-screen submit.</p><p><strong>Done when:</strong> Live for pilot accounts by week 4; done when pilot median compliance time is ≤6 min and completion is trending toward 65%.</p></div></details>
 <details class="card">
 <summary><span class="id">B6</span> <span class="title">Driver Alert Notifications</span>
-<span class="meta"><span class="pill">Value 5</span><span class="pill">Effort 2</span><span class="pill q">Quick Win</span><span class="chip b70">70 Core</span></span>
+<span class="meta"><span class="pill">Value 4</span><span class="pill">Effort 2</span><span class="pill q">Quick Win</span><span class="chip b70">70 Core</span></span>
 <span class="what">Push alerts on route changes and compliance flags</span></summary>
-<div class="body"><p><strong>Rationale:</strong> Fixes the moment of misery (no push on reassignment, BUG-2044) and nudges compliance flags to closure.</p><p><strong>Metric link:</strong> Supports primary metric via faster flag closure. Guardrail: Core Dispatch CSAT ≥4.0 for drivers and coordinators.</p><p><strong>What ships:</strong> Push notification to the driver on every route reassignment and every open compliance flag.</p><p><strong>Done when:</strong> Shipped by week 2; done when drivers receive the alert within 1 min of a reassignment or flag in the pilot.</p></div></details></section>
+<div class="body"><p><strong>Rationale:</strong> Protects the Core Dispatch guardrail and fixes the M2 moment of misery (no push on reassignment, BUG-2044); its link to compliance completion is indirect, via pushing open compliance flags.</p><p><strong>Metric link:</strong> Indirect link to primary metric (compliance flags pushed to drivers; not yet proven). Guardrail: Core Dispatch CSAT ≥4.0 for drivers and coordinators.</p><p><strong>What ships:</strong> Push notification to the driver on every route reassignment and every open compliance flag.</p><p><strong>Done when:</strong> Shipped by week 2; done when drivers receive the alert within 1 min of a reassignment or flag in the pilot.</p></div></details></section>
 <section class="lane" aria-labelledby="h-Next"><h2 id="h-Next">Next <span class="count">(3)</span></h2><p class="sub">Next one to two cycles: scoping started.</p><details class="card">
 <summary><span class="id">B1</span> <span class="title">One-Click Compliance Checklist (full rollout)</span>
 <span class="meta"><span class="pill">Value 5</span><span class="pill">Effort 4</span><span class="pill q">Major Project</span><span class="chip b70">70 Core</span></span>
 <span class="what">Collapse the 14.6-min compliance step into a smart pre-filled form</span></summary>
 <div class="body"><p><strong>Rationale:</strong> Extends B1a to every check type and every account once the pilot proves the metric moves.</p><p><strong>Metric link:</strong> Primary: compliance completion 65%+ across all accounts.</p><p><strong>Scope:</strong> All compliance check types, all accounts, plus edge cases the v1 pre-fill skipped.</p></div></details>
 <details class="card">
+<summary><span class="id">B2</span> <span class="title">Smart Daily Report Auto-Fill</span>
+<span class="meta"><span class="pill">Value 5</span><span class="pill">Effort 4</span><span class="pill q">Major Project</span><span class="chip b70">70 Core</span></span>
+<span class="what">AI auto-populates the daily report; review &amp; submit in one click</span></summary>
+<div class="body"><p><strong>Rationale:</strong> Strongest M3 signal after compliance: Coordinator Reporting CSAT is 1.3 (the only Critical coordinator cell), only 18% file the report, 9.7 min vs. 3.0 benchmark.</p><p><strong>Metric link:</strong> Downstream: daily report completion beyond 18%; Coordinator Reporting CSAT up from 1.3.</p><p><strong>Scope:</strong> Auto-populate the daily report from the day&#x27;s dispatch and compliance data; one-click review and submit.</p></div></details>
+<details class="card">
 <summary><span class="id">B3</span> <span class="title">Shift Handoff Wizard</span>
 <span class="meta"><span class="pill">Value 4</span><span class="pill">Effort 3</span><span class="pill q">Major Project</span><span class="chip b70">70 Core</span></span>
 <span class="what">Guided handoff flow, saves ~6.8 min/day</span></summary>
-<div class="body"><p><strong>Rationale:</strong> Next drop-off after compliance: only 31% reach handoff, 11.3 min vs. 4.5 benchmark.</p><p><strong>Metric link:</strong> Downstream of primary metric: handoff completion beyond 31%; part of the 31 min/day lost.</p><p><strong>Scope:</strong> Guided handoff that carries open stops and compliance status to the next shift.</p></div></details>
-<details class="card">
-<summary><span class="id">B2</span> <span class="title">Smart Daily Report Auto-Fill</span>
-<span class="meta"><span class="pill">Value 4</span><span class="pill">Effort 4</span><span class="pill q">Major Project</span><span class="chip b70">70 Core</span></span>
-<span class="what">AI auto-populates the daily report; review &amp; submit in one click</span></summary>
-<div class="body"><p><strong>Rationale:</strong> Coordinator Reporting CSAT is 1.3 (Critical) and only 18% file the report, but it sits after compliance in the funnel.</p><p><strong>Metric link:</strong> Downstream: daily report completion beyond 18%; Coordinator Reporting CSAT up from 1.3.</p><p><strong>Scope:</strong> Auto-populate the daily report from the day&#x27;s dispatch and compliance data; one-click review and submit.</p></div></details></section>
-<section class="lane" aria-labelledby="h-Later"><h2 id="h-Later">Later <span class="count">(4)</span></h2><p class="sub">Explore bets and Fill-Ins: outcome and who asked.</p><details class="card">
+<div class="body"><p><strong>Rationale:</strong> Next drop-off after compliance: only 31% reach handoff, 11.3 min vs. 4.5 benchmark.</p><p><strong>Metric link:</strong> Downstream of primary metric: handoff completion beyond 31%; part of the 31 min/day lost.</p><p><strong>Scope:</strong> Guided handoff that carries open stops and compliance status to the next shift.</p></div></details></section>
+<section class="lane" aria-labelledby="h-Later"><h2 id="h-Later">Later <span class="count">(5)</span></h2><p class="sub">Explore bets and Fill-Ins: outcome and who asked.</p><details class="card">
 <summary><span class="id">B5</span> <span class="title">Step Progress Indicator</span>
 <span class="meta"><span class="pill">Value 3</span><span class="pill">Effort 1</span><span class="pill q">Fill-In</span><span class="chip b70">70 Core</span></span>
 <span class="what">Show where you are in the dispatch workflow</span></summary>
@@ -91,14 +91,15 @@ details[open] summary::after{content:"▾ hide"}
 <summary><span class="id">B7</span> <span class="title">Contextual AI ETA Display</span>
 <span class="meta"><span class="pill">Value 2</span><span class="pill">Effort 2</span><span class="pill q">Fill-In</span><span class="chip b10">10 Explore</span></span>
 <span class="what">Surface predictive ETA inline (current adoption 11%)</span></summary>
-<div class="body"><p><strong>Rationale:</strong> Unproven bet: the model exists but only 11% of drivers use it; a cheap inline test, not a priority.</p><p><strong>Metric link:</strong> Exploratory: AI ETA adoption and AI/Predictions CSAT (2.4 coordinators).</p><p><strong>Outcome:</strong> Learn whether inline placement lifts AI ETA adoption beyond 11%.</p><p><strong>Requested by:</strong> M3 Adoption</p></div></details></section>
-</div>
-<section class="cut" aria-labelledby="h-cut"><h2 id="h-cut">Cut List <span class="count">(2)</span></h2><p class="sub">Saying no this quarter, with the reason.</p><div class="grid">
+<div class="body"><p><strong>Rationale:</strong> Unproven bet: the model exists but only 11% of drivers use it; a cheap inline test, not a priority.</p><p><strong>Metric link:</strong> Exploratory: AI ETA adoption and AI/Predictions CSAT (2.4 coordinators).</p><p><strong>Outcome:</strong> Learn whether inline placement lifts AI ETA adoption beyond 11%.</p><p><strong>Requested by:</strong> M3 Adoption</p></div></details>
 <details class="card">
-<summary><span class="id">B4</span> <span class="title">Mobile-First Coordinator Dashboard</span>
-<span class="meta"><span class="pill">Value 3</span><span class="pill">Effort 5</span><span class="pill q">Time Sinker</span><span class="chip b20">20 Adjacent</span></span>
+<summary><span class="id">B4</span> <span class="title">Mobile-First Coordinator Dashboard (scoped: lean home screen)</span>
+<span class="meta"><span class="pill">Value 3</span><span class="pill">Effort 2</span><span class="pill q">Fill-In</span><span class="chip b70">70 Core</span></span>
 <span class="what">Core dispatch/compliance/handoff in 2 taps</span></summary>
-<div class="body"><p><strong>Rationale:</strong> Rebuilds core dispatch, which coordinators already rate 4.1, at the highest effort in the backlog.</p><p><strong>Metric link:</strong> Guardrail risk: Core Dispatch CSAT ≥4.0.</p><p><strong>Why cut:</strong> Highest-effort item, and it rebuilds Core Dispatch (CSAT 4.1), putting the ≥4.0 guardrail at risk. B1/B3 fix the slow steps without a redesign.</p><p><strong>Requested by:</strong> M2 Journey</p></div></details><details class="card">
+<div class="body"><p><strong>Rationale:</strong> Scoped down from a full mobile rebuild to the lean home screen in my M2 journey map (BUG-2079); a full rebuild would risk the Core Dispatch CSAT 4.1 guardrail.</p><p><strong>Metric link:</strong> Guardrail: Core Dispatch CSAT ≥4.0; indirect support for workflow completion.</p><p><strong>Outcome:</strong> Coordinators reach Start Route, compliance and handoff from one lean home screen in two taps, without a redesign of core dispatch.</p><p><strong>Requested by:</strong> M2 Journey</p></div></details></section>
+</div>
+<section class="cut" aria-labelledby="h-cut"><h2 id="h-cut">Cut List <span class="count">(1)</span></h2><p class="sub">Saying no this quarter, with the reason.</p><div class="grid">
+<details class="card">
 <summary><span class="id">B8</span> <span class="title">Fleet Analytics Manager View</span>
 <span class="meta"><span class="pill">Value 2</span><span class="pill">Effort 4</span><span class="pill q">Time Sinker</span><span class="chip b20">20 Adjacent</span></span>
 <span class="what">Exec dashboard with drill-down</span></summary>
