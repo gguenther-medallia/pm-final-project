@@ -145,18 +145,19 @@ _Whole backlog by item count (B1–B10, counting B1 once, excluding the added B1
 5. **Same record format:** the saved record uses the existing compliance record schema, with the same field names and no fields dropped.
 6. **Speed target:** median time from opening a checklist to confirmation is ≤6 min (target from M3; the design aims for about 1 min).
 7. **Completion visibility:** the entry screen shows how many vehicles are complete and marks each submitted vehicle Done immediately.
+8. **No submit with missing data (added after prototype test):** while any header field shows "Needs input," the submit button is disabled and the reason is shown inline, naming the field. 0 submissions reach the back end with a missing mandatory field.
 
 **Smart behaviors**
 
 | Situation (If…) | Outcome (Then…) |
 |---|---|
 | Source data exists for a header field | Field is pre-filled, read-only, labelled "pre-filled" |
-| Source data is missing for a header field | Field stays blank and shows "Needs input"; nothing is guessed |
+| Source data is missing for a header field | Field stays blank and shows "Needs input"; nothing is guessed; submit is disabled with the reason shown inline |
 | Coordinator taps Fail on a check | Check turns to Fail; counter and submit label update (e.g., "Submit: 7 pass · 1 fail") |
 | Coordinator leaves every check as Pass | Button reads "Confirm 8 checks & submit," making the attestation explicit |
 | Submit succeeds | Confirmation screen; vehicle shows Done on the entry screen; counter increases |
-| Submit is rejected (missing field or no connection) | Coordinator stays on the checklist with every toggle kept; the error names the field or the problem |
-| Submission completed in under 30 s | Record is flagged for a manager spot-check (rubber-stamp guard) |
+| Submit fails (no connection) | Coordinator stays on the checklist with every toggle kept; the error explains the problem and offers a retry |
+| All-pass submission completed in under 15 s | Record is flagged for a manager spot-check (rubber-stamp guard) |
 | Every vehicle is Done | Entry screen shows "All compliance checks complete for this shift" |
 
 **Technical constraints (what not to build)**
@@ -176,23 +177,23 @@ _Whole backlog by item count (B1–B10, counting B1 once, excluding the added B1
 - Admin editing of compliance templates or required fields.
 
 **Edge cases**
-- **Missing source data (safety / hallucination guard):** if a driver isn't assigned to a vehicle, the driver field stays blank with "Needs input". The system never fills it with a likely guess, and the existing back-end validation rejects the submit with the field named.
-- **Rubber-stamping:** pass-by-default makes it easy to submit without looking. Submissions under 30 s are flagged for manager spot-check, and the submit button always states how many checks are being confirmed.
+- **Missing source data (safety / hallucination guard):** if a driver isn't assigned to a vehicle, the driver field stays blank with "Needs input". The system never fills it with a likely guess, and submit stays disabled with the missing field named inline. (The prototype first showed this as a back-end rejection after submit, which added an error step, so the PRD now blocks it before submit.)
+- **Rubber-stamping:** pass-by-default makes it easy to submit without looking. All-pass submissions under 15 s are flagged for a manager spot-check, and the submit button always states how many checks are being confirmed. (The original 30-second rule flagged legitimate fast submissions in the prototype and conflicted with the speed goal.)
 - **Connection lost on submit:** nothing is cleared; the coordinator retries from the same screen.
 - **Double tap on submit:** only one record is created.
 - **Driver reassigned after the checklist opened:** header data is re-read on submit; if it changed, the coordinator sees the new value before the record saves.
 
 **Decision log**
-1. **Confirm by exception over line-by-line review.** Only this gets 14.6 min down to ≤6. We accept the rubber-stamp risk and contain it with the 30-second spot-check flag rather than adding confirmation steps.
+1. **Confirm by exception over line-by-line review.** Only this gets 14.6 min down to ≤6. We accept the rubber-stamp risk and contain it with a spot-check flag on all-pass submissions under 15 s rather than adding confirmation steps.
 2. **Pre-fill only five fields RouteLogic already holds, in the existing record format.** Anything smarter waits for the B1x spike, and keeping the schema unchanged protects the Manager Compliance CSAT ≥3.9 guardrail.
 
 **Evals**
 1. **Pre-fill accuracy:** ≥99% of pre-filled values match the source record in a 200-record audit sample, and 0 fields are filled without source data.
 2. **Time-on-task:** median ≤6 min from opening a checklist to confirmation in the pilot (from 14.6), with a usability-test target of ≤2 min across 5 coordinators.
-3. **Safety trigger:** fewer than 10% of submissions flagged by the 30-second rubber-stamp guard, and 100% of checks marked Fail stored as Fail in the saved record.
+3. **Safety trigger:** 100% of all-pass submissions under 15 s are flagged, and a manager spot-check sample of flagged records confirms they match the vehicle's actual condition; 100% of checks marked Fail are stored as Fail, and 0 submissions reach the back end with a missing mandatory field.
 
 ## Wireframes / prototype
 
 **Prototype:** [`04-roadmap/prototype.html`](prototype.html), a self-contained clickable prototype with a light/dark toggle.
 
-It demonstrates the confirm-by-exception flow: pick a due vehicle, review pre-filled checks on one screen, tap only failures, submit in one tap and see the saved record in the standard format, including the "Needs input" guard for missing driver data.
+It demonstrates the confirm-by-exception flow: pick a due vehicle, review pre-filled checks on one screen, tap only failures, submit in one tap and see the saved record in the standard format, including the "Needs input" guard that blocks submit when driver data is missing.

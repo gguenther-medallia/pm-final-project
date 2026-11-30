@@ -80,7 +80,7 @@ td{padding:4px 8px;border-top:1px solid var(--border)}td:first-child{color:var(-
          '<div class="row"><span class="chip '+(v.status==="Done"?"done":"due")+'">'+v.status+'</span>'+
          (v.status==="Due"?'<button class="btn" data-start="'+i+'">Start check</button>':'')+'</div></div>';
     });
-    h+='<div class="sim"><label><input type="checkbox" id="simMissing" '+(state.missingDriverSim?"checked":"")+'> Simulate missing source data (VAN-117 has no driver assigned)</label><br>Prototype control: shows the "Needs input" guard. Pre-filled values are never guessed.</div>';
+    h+='<div class="sim"><label><input type="checkbox" id="simMissing" '+(state.missingDriverSim?"checked":"")+'> Simulate missing source data (VAN-117 has no driver assigned)</label><br>Prototype control: shows the "Needs input" guard, which blocks submit. Pre-filled values are never guessed.</div>';
     app.innerHTML=h;
     app.querySelectorAll("[data-start]").forEach(function(b){b.onclick=function(){start(+b.getAttribute("data-start"));};});
     document.getElementById("simMissing").onchange=function(e){state.missingDriverSim=e.target.checked;renderList();};
@@ -110,26 +110,25 @@ td{padding:4px 8px;border-top:1px solid var(--border)}td:first-child{color:var(-
     h+='</div><p class="counter">'+passes+' pass · '+fails+' fail</p>';
     if(state.error) h+='<p class="error" role="alert">'+esc(state.error)+'</p>';
     var label=fails===0?"Confirm "+state.checks.length+" checks & submit":"Submit: "+passes+" pass · "+fails+" fail";
-    h+='<button class="btn-primary" id="submit">'+label+'</button>';
+    if(!drv) h+='<p class="error" id="blocked">Can\'t submit yet: Driver needs input. No driver is assigned to '+esc(v.id)+'; assign one in dispatch. Your Pass/Fail choices are kept.</p>';
+    h+='<button class="btn-primary" id="submit"'+(drv?'':' disabled aria-describedby="blocked"')+'>'+label+'</button>';
     app.innerHTML=h;
     document.getElementById("back").onclick=function(){state.screen="list";render();};
     app.querySelectorAll("[data-toggle]").forEach(function(b){b.onclick=function(){var c=state.checks[+b.getAttribute("data-toggle")];c.pass=!c.pass;state.error="";renderCheck();};});
     var sb=document.getElementById("submit");
-    sb.onclick=function(){ if(sb.disabled) return; sb.disabled=true; submit(); };
+    var sending=false;
+    sb.onclick=function(){ if(sb.disabled||sending) return; sending=true; submit(); };
   }
   function submit(){
     var v=state.vehicles[state.current];
-    if(!driverValue(v)){ /* simulates existing back-end validation */
-      state.error="Not saved: Driver is required and has no source data. Assign a driver to "+v.id+" in dispatch, then submit again. Your Pass/Fail choices are kept.";
-      renderCheck(); return;
-    }
+    if(!driverValue(v)) return; /* submit is disabled in the UI; never send a record with missing data */
     var secs=Math.max(1,Math.round((Date.now()-state.openedAt)/1000));
     var fails=state.checks.filter(function(c){return !c.pass;});
     state.lastRecord={
       record_id:"CMP-"+(++state.seq), vehicle_id:v.id, driver:v.driver, route:v.route, date:DATE, shift:SHIFT,
       checks_total:state.checks.length, checks_passed:state.checks.length-fails.length, checks_failed:fails.length,
       failed_items:fails.map(function(c){return c.name;}).join(", ")||"none",
-      submitted_at:new Date().toLocaleTimeString(), seconds:secs, spotCheck:secs<30
+      submitted_at:new Date().toLocaleTimeString(), seconds:secs, spotCheck:(fails.length===0&&secs<15)
     };
     v.status="Done"; state.screen="done"; render();
   }
@@ -140,7 +139,7 @@ td{padding:4px 8px;border-top:1px solid var(--border)}td:first-child{color:var(-
     var h='<h1>✓ Compliance record saved</h1><p class="muted">Record '+esc(r.record_id)+' · saved at '+esc(r.submitted_at)+'</p>'+
       '<div class="card"><p class="counter">'+r.checks_passed+' passed · '+r.checks_failed+' failed</p>'+
       '<p>Time on step: <strong>'+m+':'+s+'</strong> (target ≤ 6:00; today\'s average 14:36)</p>'+
-      (r.spotCheck?'<p class="muted">Submitted in under 30 seconds, so this record is flagged for a manager spot-check.</p>':'')+'</div>'+
+      (r.spotCheck?'<p class="muted">All checks passed in under 15 seconds, so this record is flagged for a manager spot-check.</p>':'')+'</div>'+
       '<div class="card"><strong>Record preview (standard compliance record format, same fields as today)</strong><table>';
     ["record_id","vehicle_id","driver","route","date","shift","checks_total","checks_passed","checks_failed","failed_items","submitted_at"].forEach(function(k){h+='<tr><td>'+k+'</td><td>'+esc(r[k])+'</td></tr>';});
     h+='</table></div><button class="btn-primary" id="home">Back to compliance due</button>';

@@ -1,14 +1,10 @@
-# PRD & Prototype Sprint
+# PRD & Prototype Sprint (Module 4)
 
-> **Module 4 · Lab 2.** Repo file `04-roadmap/prd-and-prototype.md` — part of your submission.
-> Do the lab in the **Module 4 · Exercise 2 Guide** (linked from the Module 4 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It deepens the top feature from your `roadmap-prd-prototype.md` and feeds the **Roadmap, PRD & Prototype** slide of your Module 6 deck.
+## Confirm Claude's read, then audit MoSCoW
+- **My finalized Must-Haves (after overriding the AI):** Pre-fill vehicle, driver, route, date and shift fields from data RouteLogic already holds. 2. All of a shift's checks on one screen. 3. Confirm by exception: checks default to "pass" and the coordinator taps only failures. 4. One-tap submit with a visible saved confirmation. 5. Output in the same record format as today, so manager reports are unchanged.
+- **What I demoted from Must → Should/Won't, and why:** I demoted "block submit on missing mandatory fields" to Should. With pre-fill and pass-by-default, missing fields are rare, and the existing back end already validates them, so it adds build time without moving compliance time. I also limited pre-fill to fields RouteLogic definitely holds, because the B1x spike reports only one week before launch. I promoted "same record format" to Must to protect the Manager Compliance satisfaction ≥3.9 guardrail.
+- **One thing my PRD makes explicit that a vague brief would have missed:** "One-click compliance" means confirm by exception: every pre-filled check defaults to "pass," and the coordinator only touches failures. A vague brief would say "make the form faster" and get a shorter version of the same line-by-line review, which wouldn't get 14.6 minutes down to ≤6.
 
-## Responses
-
-- **The "Now" feature I'm scoping (name + one-line core description):** _(not filled in)_
-- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What I demoted from Must → Should/Won't, and why:** _(not filled in)_
-- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
-- **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
-- **My shareable prototype URL:** _(not filled in)_
+## Check the prototype before you ship
+- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** Two gaps. First, the missing-data guard: with "block submit on missing fields" demoted to Should, the prototype let a coordinator submit a checklist with no driver and only rejected it afterward, adding an error step to the flow I'm trying to speed up. I updated the PRD to disable submit, with the reason shown inline, whenever a pre-filled field says "Needs input." Second, the 30-second rubber-stamp flag fired on a legitimate fast submission. That conflicts with my speed goal, so I changed the safety trigger to flag only all-pass submissions under 15 seconds and to judge it against a spot-check sample, not a fixed percentage.
+- **My prototype check: GitHub link to 04-roadmap/prototype.html, or a screenshot of the core flow after Download raw file:** https://github.com/gguenther-medallia/pm-final-project/blob/main/04-roadmap/prototype.html
